@@ -2,7 +2,8 @@
 
 Sections 1–2: year-long grey dimmings of two nearby white dwarfs. Section 3: an all-sky search
 and a mid-infrared brightening of the dipper ASASSN-V J060000.76−310027.8. Section 4: a
-previously unknown K dwarf with an abrupt dimming in 2016 followed by lasting warm-dust emission.
+previously unknown K dwarf with an abrupt dimming in 2016 followed by lasting warm-dust emission. Section 5: mid-infrared
+flares next to the dips of four more main-sequence stars, three of them from a published dipper list.
 
 Two white dwarfs within 125 pc show single, smooth, months-long dimming events in
 Gaia DR4 epoch photometry. Neither event is described in the literature we could find
@@ -214,6 +215,38 @@ cases are this star, J060000, and ATO J339.4236+39.5190 (Gaia DR4 19083106674806
 T Tauri dipper with a pre-existing 22 µm excess whose W1/W2 fluxes rose by factors 2.2/3.2 in
 2020–2022 while ZTF shows irregular dips of up to 2 mag from mid-2019 onwards.
 
+## 5. Mid-infrared flares accompanying dips of main-sequence stars
+
+The NEOWISE test of sections 3–4 was extended to (a) 5229 further Gaia DR4 stars with a dip
+> 0.15 mag and > 8σ (`src/49_allsky2_meta.py`; about 70 % retrieved so far) and (b) the 81
+main-sequence dippers of Tzanidakis et al. 2025 (ApJ 991, 118; `data/tz2025_dippers.csv`). That
+paper inspected unTimely W1/W2 epochal coadds and reports no infrared brightening or dimming at the
+times of the dips. Using per-exposure profile-fit fluxes in both bands
+(`data/neowise_tz2025.parquet`, summary `data/tz2025_ir.csv`) we find a brightening next to the
+dip for three of the 78 stars with data, and one more star in sample (a):
+
+| Gaia DR4 source_id | Star | Optical | NEOWISE | Order |
+|---|---|---|---|---|
+| 198430753251200128 (ZTF18acebnyy; in Tzanidakis+) | dwarf, 1.1 kpc, G 16.7 | one dip, onset 2018.8, minimum 2019.15–2019.3 (0.48 mag g, 0.35 mag r), normal by 2020.0 and flat to 2025.8 (ZTF) | flat to 2018.12; 2018.69: W1 +11 %, W2 +31 %; +8/+21 % (2019.12); +5/+10 % (2019.69); normal by 2020.7 | infrared peak ≈ 5 months before optical minimum |
+| 2082534881979041280 (in Tzanidakis+) | K dwarf, 330 pc, G 13.6 | G 13.62 → 17.12 (2018.10) → 17.74 (2018.21) → 13.88 (2018.29) → 16.35 (2018.38) → 13.70 (2018.54) | visit 2018.38 (26 exposures): W2 +19 % (8σ), W1 −5 % (2.7σ); the other 22 visits within ±3 % | simultaneous |
+| 5610215925634754048 (VSX: ROT) | K7/M0 dwarf, 715 pc, G 16.6 | flat to 2019.3; dips of 0.1–0.4 mag at 2019.35, 2019.60, 2019.77 | W1 +11 → +20 %, W2 +24 → +38 % from 2017.23 to 2019.22, back to normal in 2021 | infrared onset ≈ 2 years before the dips |
+| 2216259719528247808 (in Tzanidakis+) | K dwarf, 0.9 kpc | irregular at ±0.1 mag before; three dips from 2018.4 | W1 +4–6 %, W2 +9–12 % in four visits 2017.0–2018.5 | infrared first (weaker case) |
+
+![1984](figures/d1984.png)
+![2082](figures/d2082.png)
+![5610](figures/d5610.png)
+
+Together with J060000 (section 3) and Gaia DR4 5415437921806122880 (section 4) these are six
+stars without a previous infrared excess in which a dimming episode is accompanied by a temporary
+or lasting appearance of warm dust. In two or three of them the infrared rise precedes the optical
+dips, the order reported for ASASSN-21qj and interpreted there as a collision afterglow followed
+by the transit of the debris cloud.
+
+Caveats: catalogue fluxes only (no image-level check); the 2082… detection rests on a single
+visit; W2 for the fainter stars is near the single-exposure limit, which is why visit-averaged
+fluxes rather than magnitudes are used; we have not searched for work citing Tzanidakis et al.
+that may already report these flares. `figures/d2216.png` shows the fourth star.
+
 ## Addendum: the fading M dwarf Gaia DR4 2241990009599974656
 
 This star (144 pc, dimmed by about 2.5 mag for most of a decade) was published first by the
@@ -255,7 +288,7 @@ the drop looks shallower than in the PSF light curve above.
   (save `https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/_data_file_sizes.txt`
   as `data/ephot_sizes.txt` before running `src/28_ephot_local.py`).
 - `src/` — scripts that fetched the data and made the figures (comments are in Russian).
-  `39`–`48` are the all-sky search and its infrared follow-up: they read remote parquet files page by page with
+  `39`–`50` are the all-sky search and its infrared follow-up: they read remote parquet files page by page with
   `datafusion` (about 1 MB per star instead of a 67 MB row group).
   `28_ephot_local.py` reads the Gaia DR4 light curve of any source directly from the bulk files
   using the HEALPix path encoded in `source_id`.

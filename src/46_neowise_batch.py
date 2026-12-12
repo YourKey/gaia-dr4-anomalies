@@ -2,14 +2,15 @@
   python3 src/46_neowise_batch.py [размер_пачки=60] [потоков=3] -> data/neo_batch/part_XXXX.csv (возобновляемо)"""
 import pandas as pd, requests, time, sys, os
 from concurrent.futures import ThreadPoolExecutor
+OUT = os.environ.get("OUT", "data/neo_batch"); os.makedirs(OUT, exist_ok=True)
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 60
 T = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-m = pd.read_csv("data/allsky_meta.csv").sort_values("source_id").reset_index(drop=True)
+m = pd.read_csv(os.environ.get("META", "data/allsky_meta.csv")).sort_values("source_id").reset_index(drop=True)
 Q = ("SELECT u.sid,n.mjd,n.w1mpro,n.w1sigmpro,n.w1flux,n.w1sigflux,n.w2mpro,n.w2sigmpro,n.w2flux,n.w2sigflux,"
      "n.qual_frame,n.cc_flags,n.ra,n.dec FROM neowiser_p1bs_psd n, TAP_UPLOAD.t u "
      "WHERE CONTAINS(POINT('ICRS',n.ra,n.dec),CIRCLE('ICRS',u.ra,u.dec,0.000833))=1")
 def work(i):
-    f = f"data/neo_batch/part_{i:04d}.csv"
+    f = f"{OUT}/part_{i:04d}.csv"
     if os.path.exists(f): return
     p = m.iloc[i * N:(i + 1) * N]
     vot = ('<?xml version="1.0"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3"><RESOURCE><TABLE>'

@@ -1,7 +1,7 @@
 """Поиск ИК-подъёмов (W1 и W2 одновременно, W2 сильнее) в NEOWISE у кандидатов обзора всего неба.
   python3 src/48_ir_step_search.py -> data/ir_steps.csv"""
-import pandas as pd, numpy as np, glob
-w = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("data/neo_batch/part_*.csv"))], ignore_index=True)
+import pandas as pd, numpy as np, glob, os
+w = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.environ.get("IN", "data/neo_batch") + "/part_*.csv"))], ignore_index=True)
 w = w[w.qual_frame > 0]; print("строк", len(w), "звёзд", w.sid.nunique())
 w["cc"] = w.cc_flags.astype(str).str.zfill(4).str[:2]
 out = []
@@ -25,5 +25,5 @@ for sid, t in w.groupby("sid"):
     w1 = -2.5 * np.log10(np.median(f1) / 309.54e3 * 1) if np.median(f1) > 0 else np.nan
     out.append(dict(source_id=sid, nv=len(g), score=best[0], yr=best[1], z1=best[2], z2=best[3], x1=best[4], x2=best[5], pre_rms1=best[6], pre_rms2=best[7],
                     w1mag=t.w1mpro.median(), w12=(t.w1mpro - t.w2mpro).median(), cc_bad=(t.cc != "00").mean()))
-o = pd.DataFrame(out).sort_values("score", ascending=False); o.to_csv("data/ir_steps.csv", index=False)
+o = pd.DataFrame(out).sort_values("score", ascending=False); o.to_csv(os.environ.get("OUTF", "data/ir_steps.csv"), index=False)
 pd.set_option("display.width", 250); print(o.head(45).round(3).to_string(index=False))
