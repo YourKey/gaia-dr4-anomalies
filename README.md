@@ -242,6 +242,18 @@ or lasting appearance of warm dust. In two or three of them the infrared rise pr
 dips, the order reported for ASASSN-21qj and interpreted there as a collision afterglow followed
 by the transit of the debris cloud.
 
+Black-body fits to the W1/W2 excesses (Monte Carlo over the flux errors; stellar temperatures
+estimated from colour) give similar dust in all cases:
+
+| Star | T_dust (K) | L_dust/L_* |
+|---|---|---|
+| J060000 (first visit after onset) | 640 (560–740) | 0.9 % |
+| 5415437921806122880 (2016–2024 mean) | 740 (660–820) | 0.9 % |
+| 198430753251200128 (peak) | 780 (660–960) | 1.6 % |
+| 5610215925634754048 (2017.8–2019.2) | 830 (730–970) | 3.5 % |
+| 2216259719528247808 (2017) | 920 (740–1270) | 0.5 % |
+| 2082534881979041280 | not constrained (W1 attenuated during the visit) | — |
+
 Caveats: catalogue fluxes only (no image-level check); the 2082… detection rests on a single
 visit; W2 for the fainter stars is near the single-exposure limit, which is why visit-averaged
 fluxes rather than magnitudes are used; we have not searched for work citing Tzanidakis et al.
