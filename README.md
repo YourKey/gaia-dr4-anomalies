@@ -92,6 +92,12 @@ This star (144 pc, dimmed by about 2.5 mag for most of a decade) was published f
 
 ![M dwarf](figures/fading_dwarf.png)
 
+The same star on ZTF r-band images, 2018–2025 (81″ field, target in the circle; one best frame
+per quarter). The aperture magnitudes on the right include light from a neighbour 2.5″ away, so
+the drop looks shallower than in the PSF light curve above.
+
+![ZTF animation](figures/fading_dwarf.gif)
+
 ## Caveats
 
 - The second object rests on Gaia alone.
