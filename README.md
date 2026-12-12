@@ -218,7 +218,7 @@ T Tauri dipper with a pre-existing 22 µm excess whose W1/W2 fluxes rose by fact
 ## 5. Mid-infrared flares accompanying dips of main-sequence stars
 
 The NEOWISE test of sections 3–4 was extended to (a) 5229 further Gaia DR4 stars with a dip
-> 0.15 mag and > 8σ (`src/49_allsky2_meta.py`; about 70 % retrieved so far) and (b) the 81
+> 0.15 mag and > 8σ (`src/49_allsky2_meta.py`; 4610 of them have NEOWISE data: `data/neowise_allsky2.parquet`, `data/ir_steps2_meta.csv`) and (b) the 81
 main-sequence dippers of Tzanidakis et al. 2025 (ApJ 991, 118; `data/tz2025_dippers.csv`). That
 paper inspected unTimely W1/W2 epochal coadds and reports no infrared brightening or dimming at the
 times of the dips. Using per-exposure profile-fit fluxes in both bands
