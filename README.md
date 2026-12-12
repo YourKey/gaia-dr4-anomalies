@@ -1,4 +1,7 @@
-# Year-long grey dimming events of two nearby white dwarfs in Gaia DR4
+# Anomalous dimming events in Gaia DR4 light curves
+
+Sections 1–2: year-long grey dimmings of two nearby white dwarfs. Section 3: an all-sky search
+and a mid-infrared brightening of the dipper ASASSN-V J060000.76−310027.8.
 
 Two white dwarfs within 125 pc show single, smooth, months-long dimming events in
 Gaia DR4 epoch photometry. Neither event is described in the literature we could find
@@ -80,6 +83,87 @@ for a ≳ 3 au. Dust closer than about 1 R☉ would sublimate at this temperatur
 All 38 light curves: [figures/wd_cands1.png](figures/wd_cands1.png),
 [figures/wd_cands2.png](figures/wd_cands2.png).
 
+## 3. All-sky search: mid-infrared brightening of ASASSN-V J060000.76−310027.8
+
+*Added 12 December 2026.*
+
+We read the Gaia DR4 `vari_summary` statistics of all 365 million sources (1 788 bulk files,
+only the needed columns) and kept quiet stars with one smooth, one-sided dimming
+(≥ 40 transits, Abbe < 0.3, dip > 0.1 mag and > 10σ, no brightening). 3 347 sources pass;
+1 864 of them are not in any Gaia variability class. The fading M dwarf and the white dwarf of
+section 1 come out at the very top of the list (Abbe 0.029 and 0.056); U Aqr, MV Lyr, HV And
+and BG Tri are recovered blindly.
+
+One of the recovered stars is the well-known dipper **ASASSN-V J060000.76−310027.8**
+(Gaia DR3/DR4 2891196718939580672; K5 dwarf, 156 pc; Way et al. 2019, ATel 13346), whose
+0.9 mag, ≈ 580-day dimming started in October 2019. ATel 13361 (December 2019) reported no
+infrared excess from archival photometry, and the event has been discussed as an occultation
+by a cold dust structure, possibly around an unseen companion.
+
+NEOWISE single-exposure photometry (IRSA `neowiser_p1bs_psd`, medians per visit) shows that an
+excess **appeared with the event**:
+
+| Visit | W1 (3.4 µm) | W2 (4.6 µm) | Colour temperature of the excess |
+|---|---|---|---|
+| 2014.2 – 2019.73 (12 visits) | constant, rms 0.005 mag | constant, rms 0.005 mag | — |
+| 2020.15 | +4.9 % | +15.3 % | ≈ 810 K |
+| 2020.73 | +4.2 % | +12.2 % | ≈ 860 K |
+| 2021.16 | +3.0 % | +11.5 % | ≈ 720 K |
+| 2021.72 | +2.3 % | +7.9 % | ≈ 760 K |
+| 2022.16 | +1.7 % | +6.0 % | ≈ 745 K |
+| 2022.7 – 2024.2 | +1.3 … +2.3 % | +2.6 … +4.6 % | poorly constrained |
+
+- The last visit before the dimming (late September 2019) shows no excess; the first visit
+  after its onset (February 2020) shows the maximum. The W2 step is 0.155 ± 0.004 mag, about
+  30 times the pre-event scatter.
+- The image centroid follows the star's proper motion with no jump in 2020, so this is not a
+  neighbouring source.
+- The star was optically dimmed during the 2020–2021 visits, so the quoted excess is a lower
+  limit on the dust emission.
+- The excess outlives the optical event (which ended in mid-2021) and is still present in the
+  last NEOWISE visit (2024.2).
+
+Our reading: warm (≈ 800 K) dust appeared close to the star itself at the time of the dimming
+and then faded over years. This is hard to reconcile with a cold disc around a distant
+companion and resembles the collision-afterglow picture proposed for ASASSN-21qj, although
+there the infrared brightening preceded the optical dimming by 2.5 years. We found no
+publication reporting this infrared brightening (ATels 13346–13450, arXiv:2507.03080,
+arXiv:2507.19594, OpenAlex, Semantic Scholar, arXiv search; NASA ADS full text could not be
+queried).
+
+![J0600](figures/j0600_ir.png)
+
+### Other long dimmings of main-sequence stars
+
+Among the smoothest candidates (Abbe < 0.15, parallax S/N > 5, uncrowded) 41 lie on the main
+sequence with a dip shallower than 1.5 mag (`data/allsky_ms41.csv`; light curves in
+`figures/allsky_ms_a.png`, `figures/allsky_ms_b.png`). 25 of them are in neither SIMBAD nor VSX,
+and none had a Gaia science alert. NEOWISE was checked for all 41 (`data/allsky_ms_ir.csv`).
+Slow 0.1–0.2 mag trends without sharp edges are probably spot activity (several such stars carry
+an automatic RS label in VSX); the isolated dips are the interesting ones. Two examples:
+
+- **Gaia DR4 5385803953130574592** (M dwarf, 415 pc, G 16.9): slow decline from 2017.3, minimum
+  0.18 mag in mid-2018, fast recovery. NEOWISE shows the same dip (W1 0.12, W2 0.21 mag in the
+  2018.44 visit): a grey event. Not in SIMBAD or VSX.
+- **Gaia DR4 494545250548391680** (K dwarf, 950 pc, G 15.8): a nearly symmetric 0.17 mag dip
+  lasting one year (2017.2–2018.2), deeper in BP than in RP, ≤ 0.03 mag in W1; ZTF is flat to
+  0.01 mag in 2018.5–2026. Not in SIMBAD or VSX.
+
+![M dwarf grey dimming](figures/dim_5385.png)
+![K dwarf dip](figures/dim_4945.png)
+
+Two deeper events in the Galactic plane turned out to be catalogued variables: ZTF18accatex
+(VSX "NL/VY:", although the star has main-sequence K-dwarf colours; ZTF shows a 1.4 mag eclipse
+from 2019 to 2024 with full recovery) and STSP J221911.01+554834.7 (YSO).
+
+### The remaining white dwarfs
+
+The 72 % of white dwarfs within 200 pc that have no `vari_summary` row were searched directly in
+the epoch photometry (11 711 light curves). No new event was found (`data/wd_ephot_cands.csv`:
+30 candidates, all single outliers or contamination). Raw DR4 epoch photometry has a bad
+interval around day 1953–1959 (2015.35), where 30–60 % of the transits of all stars are too
+faint; it must be masked.
+
 ## Addendum: the fading M dwarf Gaia DR4 2241990009599974656
 
 This star (144 pc, dimmed by about 2.5 mag for most of a decade) was published first by the
@@ -102,7 +186,8 @@ the drop looks shallower than in the PSF light curve above.
 
 - The second object rests on Gaia alone.
 - The DECam calibration uses Gaia DR3 synthetic photometry, whose mean spectra include the event.
-- 72 % of the white dwarfs within 200 pc have no `vari_summary` row and were not searched.
+- The NEOWISE result for J060000 uses catalogue photometry only; no image-level check was made.
+- The 41 main-sequence candidates were inspected by eye; periods and spot activity were not modelled.
 - The ESO spectra are not included here; they can be downloaded from the ESO archive by the
   ADP identifiers above (place them in `data/eso/` to run `src/35_wd_spectrum.py`).
 - The analysis was carried out by an AI model (Claude Fable 5.2, in Claude Code) directed by
@@ -119,6 +204,8 @@ the drop looks shallower than in the PSF light curve above.
   (save `https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/_data_file_sizes.txt`
   as `data/ephot_sizes.txt` before running `src/28_ephot_local.py`).
 - `src/` — scripts that fetched the data and made the figures (comments are in Russian).
+  `39`–`45` are the all-sky search: they read remote parquet files page by page with
+  `datafusion` (about 1 MB per star instead of a 67 MB row group).
   `28_ephot_local.py` reads the Gaia DR4 light curve of any source directly from the bulk files
   using the HEALPix path encoded in `source_id`.
 - `figures/` — the plots shown above.
@@ -126,7 +213,7 @@ the drop looks shallower than in the PSF light curve above.
 ## Data sources
 
 Gaia DR4 (ESA/DPAC), NOIRLab Source Catalog DR2 and DELVE DR2 (DECam), SkyMapper DR4,
-Pan-STARRS1 DR2 (MAST), ZTF (IRSA), ESO Science Archive, VizieR, SIMBAD, AAVSO VSX.
+Pan-STARRS1 DR2 (MAST), ZTF and NEOWISE (IRSA), ESO Science Archive, VizieR, SIMBAD, AAVSO VSX.
 
 ## Author
 
