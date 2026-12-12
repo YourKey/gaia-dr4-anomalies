@@ -3,7 +3,7 @@
 Sections 1–2: year-long grey dimmings of two nearby white dwarfs. Section 3: an all-sky search
 and a mid-infrared brightening of the dipper ASASSN-V J060000.76−310027.8. Section 4: a
 previously unknown K dwarf with an abrupt dimming in 2016 followed by lasting warm-dust emission. Section 5: mid-infrared
-flares next to the dips of four more main-sequence stars, three of them from a published dipper list.
+flares next to the dips of five more stars, three of them from a published dipper list.
 
 Two white dwarfs within 125 pc show single, smooth, months-long dimming events in
 Gaia DR4 epoch photometry. Neither event is described in the literature we could find
@@ -223,20 +223,22 @@ main-sequence dippers of Tzanidakis et al. 2025 (ApJ 991, 118; `data/tz2025_dipp
 paper inspected unTimely W1/W2 epochal coadds and reports no infrared brightening or dimming at the
 times of the dips. Using per-exposure profile-fit fluxes in both bands
 (`data/neowise_tz2025.parquet`, summary `data/tz2025_ir.csv`) we find a brightening next to the
-dip for three of the 78 stars with data, and one more star in sample (a):
+dip for three of the 78 stars with data, and two more stars in sample (a):
 
 | Gaia DR4 source_id | Star | Optical | NEOWISE | Order |
 |---|---|---|---|---|
 | 198430753251200128 (ZTF18acebnyy; in Tzanidakis+) | dwarf, 1.1 kpc, G 16.7 | one dip, onset 2018.8, minimum 2019.15–2019.3 (0.48 mag g, 0.35 mag r), normal by 2020.0 and flat to 2025.8 (ZTF) | flat to 2018.12; 2018.69: W1 +11 %, W2 +31 %; +8/+21 % (2019.12); +5/+10 % (2019.69); normal by 2020.7 | infrared peak ≈ 5 months before optical minimum |
 | 2082534881979041280 (in Tzanidakis+) | K dwarf, 330 pc, G 13.6 | G 13.62 → 17.12 (2018.10) → 17.74 (2018.21) → 13.88 (2018.29) → 16.35 (2018.38) → 13.70 (2018.54) | visit 2018.38 (26 exposures): W2 +19 % (8σ), W1 −5 % (2.7σ); the other 22 visits within ±3 % | simultaneous |
 | 5610215925634754048 (VSX: ROT) | K7/M0 dwarf, 715 pc, G 16.6 | flat to 2019.3; dips of 0.1–0.4 mag at 2019.35, 2019.60, 2019.77 | W1 +11 → +20 %, W2 +24 → +38 % from 2017.23 to 2019.22, back to normal in 2021 | infrared onset ≈ 2 years before the dips |
+| 2056352761339940608 (not in SIMBAD/VSX) | G 13.6, BP−RP 1.51, 1.9 kpc, b = −2° (reddened; luminosity class uncertain) | constant to 0.004 mag rms in 2015–2019.3; smooth dimming from 2019.5, minimum 2020.25–2020.5 (0.15 mag g, 0.13 r, 0.105 i), smooth recovery by 2022.5, flat to 2025.8 | within 1–2 % to 2019.8; +3.5/+7.4 % (2020.36), +7.2/+12.4 % (2021.4), +1.7/+6.4 % (2022.4), normal in 2023.4 | simultaneous, same duration |
 | 2216259719528247808 (in Tzanidakis+) | K dwarf, 0.9 kpc | irregular at ±0.1 mag before; three dips from 2018.4 | W1 +4–6 %, W2 +9–12 % in four visits 2017.0–2018.5 | infrared first (weaker case) |
 
 ![1984](figures/d1984.png)
 ![2082](figures/d2082.png)
 ![5610](figures/d5610.png)
+![2056](figures/d2056.png)
 
-Together with J060000 (section 3) and Gaia DR4 5415437921806122880 (section 4) these are six
+Together with J060000 (section 3) and Gaia DR4 5415437921806122880 (section 4) these are seven
 stars without a previous infrared excess in which a dimming episode is accompanied by a temporary
 or lasting appearance of warm dust. In two or three of them the infrared rise precedes the optical
 dips, the order reported for ASASSN-21qj and interpreted there as a collision afterglow followed
