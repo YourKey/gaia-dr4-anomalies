@@ -1,7 +1,8 @@
 # Anomalous dimming events in Gaia DR4 light curves
 
 Sections 1–2: year-long grey dimmings of two nearby white dwarfs. Section 3: an all-sky search
-and a mid-infrared brightening of the dipper ASASSN-V J060000.76−310027.8.
+and a mid-infrared brightening of the dipper ASASSN-V J060000.76−310027.8. Section 4: a
+previously unknown K dwarf with an abrupt dimming in 2016 followed by lasting warm-dust emission.
 
 Two white dwarfs within 125 pc show single, smooth, months-long dimming events in
 Gaia DR4 epoch photometry. Neither event is described in the literature we could find
@@ -164,6 +165,55 @@ the epoch photometry (11 711 light curves). No new event was found (`data/wd_eph
 interval around day 1953–1959 (2015.35), where 30–60 % of the transits of all stars are too
 faint; it must be masked.
 
+## 4. Gaia DR4 5415437921806122880: abrupt dimming followed by lasting mid-infrared brightening
+
+A K0 dwarf (T_eff ≈ 5150 K, G = 16.0, ≈ 1.2 kpc, b = +10°; RA 152.40217, Dec −43.37508) that is
+in neither SIMBAD nor VSX and had no Gaia science alert. It was one of the 41 main-sequence
+candidates of the all-sky search.
+
+- **Gaia DR4.** Constant until 2016.14 (rms 0.017 mag). Between two visits 18 days apart
+  (March 2016) the star dropped by ≥ 0.78 mag in G (0.95 in BP, 0.67 in RP, i.e. reddened) and
+  was already recovering by 0.1 mag within the 10 hours of that visit. It was 0.44 mag down
+  51 days later, 0.13 mag after 110 days, and then a ≈ 0.1 mag tail faded out by mid-2018.
+- **SkyMapper DR4 (independent).** In February 2017 the star is fainter than in 2015 by
+  0.11 (g), 0.075 (r), 0.05 (i) and 0.04 mag (z), matching Gaia. In April 2021 — after the end
+  of the DR4 time span — it is again fainter by 0.07–0.10 (g, r) and 0.05 mag (i).
+- **NEOWISE.** Using the per-exposure profile-fit fluxes, the five visits before the event are
+  flat and agree with AllWISE 2010 (W1 = 14.14, W2 = 14.21; K − W1 = −0.05, no excess). From the
+  first visit after the event (2016.42) to the end of the mission (2024.4) the star is brighter by
+  **8.2 ± 1.1 % in W1 and 24.6 ± 3.2 % in W2** (≈ 7σ each), with no decline. A comparison star
+  15″ away measured on the same frames changes by −3.4 % (W1) and −0.1 ± 4 % (W2). The NEOWISE
+  centroid does not move (< 0.2″); the nearest Gaia source is G = 20.8 at 8.4″.
+- The excess has a colour temperature of ≈ 730 K and L_dust/L_* ≈ 0.9 %. For this star that
+  corresponds to dust at ≈ 0.1 au (orbital period ≈ 12 d). With 1 µm grains the emitting area
+  needs at least ≈ 10^17 kg of dust, the mass of a body some tens of km across.
+
+A sudden, reddened dimming with a simultaneous and persistent appearance of warm dust around a
+previously dust-free main-sequence star is what a disruption or collision of bodies close to the
+star would produce (compare ASASSN-21qj, Gaia20ehk = Gaia-GIC-1 in arXiv:2603.10952, and section 3).
+We found no previous report of this star: nothing in SIMBAD, VSX, the Transient Name Server (5″ and
+20″) or web searches for its identifiers (checked 12 December 2026; ADS full text not searched). Unlike J060000 the infrared excess has
+not decayed in eight years, and the star dimmed again in 2021.
+
+![5415](figures/d5415.png)
+
+Caveats specific to this object: AllWISE flags the source as possibly affected by a diffraction
+spike of a K = 7.5 star 1.8′ away (the single-exposure NEOWISE flags are clean, and the
+comparison star is flat); the result is from catalogue fluxes, not from images; there is no
+optical light curve after 2021.
+
+### Mid-infrared light curves of the whole candidate list
+
+NEOWISE single-exposure photometry was retrieved for 1567 of the 1807 all-sky candidates with a
+positional table upload to the IRSA TAP service (`src/46_neowise_batch.py`, about one second per
+star; `data/neowise_allsky.parquet`). `src/48_ir_step_search.py` looks for a simultaneous rise in
+W1 and W2 (`data/ir_steps_meta.csv`). 63 stars rise at > 10σ. Almost all of them are luminous
+(M_G = 0–2), blue or reddened stars in the Galactic plane — the behaviour of Be stars building a
+disc — and are not followed up here. Among dwarfs (M_G > 3.3, W1 − W2 < 0.3) the significant
+cases are this star, J060000, and ATO J339.4236+39.5190 (Gaia DR4 1908310667480617344 = Gaia21ajl = AT 2021azd, a Lac OB1 member), a known
+T Tauri dipper with a pre-existing 22 µm excess whose W1/W2 fluxes rose by factors 2.2/3.2 in
+2020–2022 while ZTF shows irregular dips of up to 2 mag from mid-2019 onwards.
+
 ## Addendum: the fading M dwarf Gaia DR4 2241990009599974656
 
 This star (144 pc, dimmed by about 2.5 mag for most of a decade) was published first by the
@@ -187,6 +237,7 @@ the drop looks shallower than in the PSF light curve above.
 - The second object rests on Gaia alone.
 - The DECam calibration uses Gaia DR3 synthetic photometry, whose mean spectra include the event.
 - The NEOWISE result for J060000 uses catalogue photometry only; no image-level check was made.
+- The NEOWISE result for Gaia DR4 5415437921806122880 also uses catalogue fluxes only.
 - The 41 main-sequence candidates were inspected by eye; periods and spot activity were not modelled.
 - The ESO spectra are not included here; they can be downloaded from the ESO archive by the
   ADP identifiers above (place them in `data/eso/` to run `src/35_wd_spectrum.py`).
@@ -204,7 +255,7 @@ the drop looks shallower than in the PSF light curve above.
   (save `https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/_data_file_sizes.txt`
   as `data/ephot_sizes.txt` before running `src/28_ephot_local.py`).
 - `src/` — scripts that fetched the data and made the figures (comments are in Russian).
-  `39`–`45` are the all-sky search: they read remote parquet files page by page with
+  `39`–`48` are the all-sky search and its infrared follow-up: they read remote parquet files page by page with
   `datafusion` (about 1 MB per star instead of a 67 MB row group).
   `28_ephot_local.py` reads the Gaia DR4 light curve of any source directly from the bulk files
   using the HEALPix path encoded in `source_id`.
