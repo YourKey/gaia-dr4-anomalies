@@ -348,6 +348,48 @@ are undecided. The infrared measurements themselves are unaffected.
 - The 2082… detection rests on a single visit. `figures/d2216.png` shows the fourth star.
 - All of this was done by an AI system and has not been checked by an astronomer.
 
+## 6. Gaia DR4 2536139400439072384: a field M dwarf at 91 pc with deep dips and a variable infrared excess
+
+A third sample — 9576 Gaia DR4 stars with shallower dips (0.08–0.15 mag; `src/54_allsky3_meta.py`,
+`data/allsky3_meta.csv`, NEOWISE in `data/neowise_allsky3_a.parquet` and `_b.parquet`, step search in
+`data/ir_steps3_meta.csv`) — gave 123 significant infrared rises among 6600 stars with enough
+visits. Almost all are known young stars or reddened luminous stars in the Galactic plane. One is
+not:
+
+- **The star.** RA 15.84376, Dec −0.59280 (b = −63°); G = 15.73, BP − RP = 2.70, parallax
+  11.01 ± 0.04 mas (91 pc), RUWE 1.05; Gaia GSP-Phot T_eff ≈ 3300 K. SIMBAD lists it only as a
+  high-proper-motion star; it is not in VSX. It lies ≈ 0.6 mag above the main sequence.
+- **Optical.** Gaia DR4: mostly constant in 2014–2018 with occasional 0.1–0.3 mag dips, then
+  0.5–0.9 mag dips in early 2019. ZTF (2018–2025, 562 points): the star is more than 0.3 mag below
+  its bright level in 39 % (g) and 27 % (r) of the measurements, with dips up to 2.8 mag; the
+  deepest episode is in mid-2019, others in 2020.7, 2024.0 and 2025. The dips are grey
+  (Δg/Δr = 1.04).
+- **Infrared.** AllWISE (2010): W1 − W2 = 0.27, W1 − W3 = 1.2 (W3 detected at 7σ) — a modest
+  12 µm excess. NEOWISE, measured both from the catalogue and from 456 single-exposure images:
+  within ±10 % in 2014–2019.0; during the deep optical dip of 2019.5 the star is **fainter by
+  38 % in W1 and 19 % in W2**; half a year later it is **brighter by 26 % (W1) and 38 % (W2)**
+  and stays 15–45 % above the earlier level until 2021.9, with further changes afterwards.
+- **Not an obvious young-group member.** With a free radial velocity its space motion comes no
+  closer than 7 km/s to any of 15 nearby young associations tried (closest: AB Dor / Pleiades
+  motion, but the star is 91 pc away at high latitude); tangential velocity 33 km/s.
+
+An occulter that is opaque enough to dim the star by a factor of ten in the optical and by a third
+at 3.4 µm, followed by two years of extra warm emission, around an M dwarf that does not belong to
+a known young group: the simplest reading is an M dwarf with a long-lived, nearly edge-on disc (a
+"dipper"), which would be unusual at this distance from any star-forming region. No radial velocity,
+spectrum or lithium measurement exists, so youth cannot be excluded. We found no previous report of
+its variability (SIMBAD, VSX; 13 December 2026).
+
+![2536](figures/d2536.png)
+![2536 ZTF](figures/ztf_2536.gif)
+![2536 WISE](figures/wise_2536.gif)
+
+A second striking event in this sample, Gaia DR4 5942679070471273216 (l = 338.6°, b = −0.7°), is
+probably ordinary: W1 and W2 both rose by a factor 3.6 in mid-2019 and decayed over two years
+(`figures/wise_5942_diff.png`), with only a brief +8 % optical brightening at the start. With the
+extinction expected at 2.7 kpc in the plane the star is a reddened late-B/A star, and this is how a
+Be-star disc outburst looks.
+
 ## Addendum: the fading M dwarf Gaia DR4 2241990009599974656
 
 This star (144 pc, dimmed by about 2.5 mag for most of a decade) was published first by the
@@ -390,7 +432,7 @@ the drop looks shallower than in the PSF light curve above.
 - `src/` — scripts that fetched the data and made the figures (comments are in Russian).
   `39`–`50` are the all-sky search and its infrared follow-up: they read remote parquet files page by page with
   `datafusion` (about 1 MB per star instead of a 67 MB row group).
-  `51`–`53` are the image-level check (NEOWISE frame cutouts, difference images) and the
+  `54` selects the third sample; `51`–`53` are the image-level check (NEOWISE frame cutouts, difference images) and the
   WISE/ZTF animations.
   `28_ephot_local.py` reads the Gaia DR4 light curve of any source directly from the bulk files
   using the HEALPix path encoded in `source_id`.
