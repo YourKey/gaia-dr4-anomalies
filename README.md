@@ -238,7 +238,7 @@ dip for three of the 78 stars with data, and two more stars in sample (a):
 | 198430753251200128 (ZTF18acebnyy; in Tzanidakis+) | dwarf, 1.1 kpc, G 16.7 | one dip, onset 2018.8, minimum 2019.15–2019.3 (0.48 mag g, 0.35 mag r), normal by 2020.0 and flat to 2025.8 (ZTF) | flat to 2018.12; 2018.69: W1 +11 %, W2 +31 %; +8/+21 % (2019.12); +5/+10 % (2019.69); normal by 2020.7 | infrared peak ≈ 5 months before optical minimum |
 | 2082534881979041280 (in Tzanidakis+) | K dwarf, 330 pc, G 13.6 | G 13.62 → 17.12 (2018.10) → 17.74 (2018.21) → 13.88 (2018.29) → 16.35 (2018.38) → 13.70 (2018.54) | visit 2018.38 (26 exposures): W2 +19 % (8σ), W1 −5 % (2.7σ); the other 22 visits within ±3 % | simultaneous |
 | 5610215925634754048 (VSX: ROT) | K7/M0 dwarf, 715 pc, G 16.6 | flat to 2019.3; dips of 0.1–0.4 mag at 2019.35, 2019.60, 2019.77 | W1 +11 → +20 %, W2 +24 → +38 % from 2017.23 to 2019.22, back to normal in 2021 | infrared onset ≈ 2 years before the dips |
-| 2056352761339940608 (not in SIMBAD/VSX) | G 13.6, BP−RP 1.51, 1.9 kpc, b = −2° (reddened; luminosity class uncertain) | constant to 0.004 mag rms in 2015–2019.3; smooth dimming from 2019.5, minimum 2020.25–2020.5 (0.15 mag g, 0.13 r, 0.105 i), smooth recovery by 2022.5, flat to 2025.8 | within 1–2 % to 2019.8; +3.5/+7.4 % (2020.36), +7.2/+12.4 % (2021.4), +1.7/+6.4 % (2022.4), normal in 2023.4 | simultaneous, same duration |
+| 2056352761339940608 (not in SIMBAD/VSX) | G 13.6, BP−RP 1.51, 1.8 kpc, b = −2° (reddened; probably a late-B/A star, see below) | constant to 0.004 mag rms in 2015–2019.3; smooth dimming from 2019.5, minimum 2020.25–2020.5 (0.15 mag g, 0.13 r, 0.105 i), smooth recovery by 2022.5, flat to 2025.8 | within 1–2 % to 2019.8; +3.5/+7.4 % (2020.36), +7.2/+12.4 % (2021.4), +1.7/+6.4 % (2022.4), normal in 2023.4 | simultaneous, same duration |
 | 2216259719528247808 (in Tzanidakis+) | K dwarf, 0.9 kpc | irregular at ±0.1 mag before; three dips from 2018.4 | W1 +4–6 %, W2 +9–12 % in four visits 2017.0–2018.5 | infrared first (weaker case) |
 
 ![1984](figures/d1984.png)
@@ -247,7 +247,7 @@ dip for three of the 78 stars with data, and two more stars in sample (a):
 ![2056](figures/d2056.png)
 
 Together with J060000 (section 3) and Gaia DR4 5415437921806122880 (section 4) these are seven
-stars without a previous catalogued infrared excess in which a dimming episode is accompanied by a temporary
+stars (see the reassessment of their nature below — not all of them were dust-free dwarfs) in which a dimming episode is accompanied by a temporary
 or lasting appearance of warm dust. In two or three of them the infrared rise precedes the optical
 dips, the order reported for ASASSN-21qj and interpreted there as a collision afterglow followed
 by the transit of the debris cloud.
@@ -308,6 +308,28 @@ photometry on the right):
 ![1984 ZTF](figures/ztf_1984.gif)
 ![2216 ZTF](figures/ztf_2216.gif)
 ![2056 ZTF](figures/ztf_2056.gif)
+
+### What kind of stars are these? (13 December 2026)
+
+Before the events, were these dust-free field dwarfs? Gaia DR3 astrophysical parameters, AllWISE
+12/22 µm photometry (2010) and the Hunt & Reffert (2023) cluster catalogue give a mixed answer
+(`data/seven_gaia.csv`):
+
+| Star | Evidence | Verdict |
+|---|---|---|
+| J060000 | 157 pc; AllWISE W3 detected at 15σ and photospheric (W1 − W3 = −0.05) | dust-free dwarf before 2020 |
+| 5415437921806122880 | tangential velocity 64 km/s, 225 pc above the plane, no cluster; K − W1 = −0.05; W3 not detected (limit W1 − W3 < 1.9); 0.5 mag above the main sequence (possible binary) | kinematically old field star; no near-infrared excess, 12 µm unconstrained |
+| 2082534881979041280 | RSG 5 member (probability 1.0, ≈ 40 Myr); W3 photospheric within 2.8σ | young, without detected prior excess |
+| 198430753251200128 | A_G ≈ 1.4, b = −3.7°; W3 not detected; possible Class II in Tzanidakis et al. | unclear, possibly young |
+| 2216259719528247808 | tangential velocity 48 km/s; W3 detected at 5.5σ with W1 − W3 = 2.0, but a neighbour 16″ away shows a similar W3 flux (diffuse background?) | possible pre-existing 12 µm excess |
+| 5610215925634754048 | W3 detected at 4.9σ with W1 − W3 = 1.6; ≈ 0.7 mag above the main sequence | **probably a young star that already had a disc in 2010** |
+| 2056352761339940608 | Gaia GSP-Phot: T_eff ≈ 8800 K, A_G ≈ 2.65, M_G ≈ −0.4; W1 − W3 = 0.45 (a neighbour 12″ away shows the same) | **probably a reddened late-B/A star, not a dwarf**; a shallow fading with infrared brightening is how Be shell stars behave when the disc grows |
+
+So the "seven stars" are not one clean class. A dimming with newly appearing warm dust around a
+star with no sign of youth or earlier dust holds for J060000 (a known object) and for
+Gaia DR4 5415437921806122880; 2082… is young but had no detected excess; 5610… and 2056… most
+likely belong to ordinary classes (young disc-bearing star, Be shell star), and 1984… and 2216…
+are undecided. The infrared measurements themselves are unaffected.
 
 ### Literature check and caveats
 
