@@ -135,6 +135,10 @@ queried).
 
 ![J0600](figures/j0600_ir.png)
 
+The same on the NEOWISE single-exposure images (see "Image-level check" in section 5):
+
+![J0600 WISE](figures/wise_J0600.gif)
+
 ### Other long dimmings of main-sequence stars
 
 Among the smoothest candidates (Abbe < 0.15, parallax S/N > 5, uncrowded) 41 lie on the main
@@ -200,8 +204,12 @@ not decayed in eight years, and the star dimmed again in 2021.
 
 Caveats specific to this object: AllWISE flags the source as possibly affected by a diffraction
 spike of a K = 7.5 star 1.8′ away (the single-exposure NEOWISE flags are clean, and the
-comparison star is flat); the result is from catalogue fluxes, not from images; there is no
-optical light curve after 2021.
+comparison star is flat); there is no optical light curve after 2021. The brightening was
+re-measured on the single-exposure images themselves (see "Image-level check" in section 5):
++9.5 ± 0.4 % in W1 and +27.7 ± 1.2 % in W2 after 2016.2, with six comparison stars within ±1 %
+and ±5 %.
+
+![5415 WISE frames](figures/wise_5415.gif)
 
 ### Mid-infrared light curves of the whole candidate list
 
@@ -239,7 +247,7 @@ dip for three of the 78 stars with data, and two more stars in sample (a):
 ![2056](figures/d2056.png)
 
 Together with J060000 (section 3) and Gaia DR4 5415437921806122880 (section 4) these are seven
-stars without a previous infrared excess in which a dimming episode is accompanied by a temporary
+stars without a previous catalogued infrared excess in which a dimming episode is accompanied by a temporary
 or lasting appearance of warm dust. In two or three of them the infrared rise precedes the optical
 dips, the order reported for ASASSN-21qj and interpreted there as a collision afterglow followed
 by the transit of the debris cloud.
@@ -256,10 +264,67 @@ estimated from colour) give similar dust in all cases:
 | 2216259719528247808 (2017) | 920 (740–1270) | 0.5 % |
 | 2082534881979041280 | not constrained (W1 attenuated during the visit) | — |
 
-Caveats: catalogue fluxes only (no image-level check); the 2082… detection rests on a single
-visit; W2 for the fainter stars is near the single-exposure limit, which is why visit-averaged
-fluxes rather than magnitudes are used; we have not searched for work citing Tzanidakis et al.
-that may already report these flares. `figures/d2216.png` shows the fourth star.
+### Image-level check
+
+All seven brightenings were re-measured on the NEOWISE single-exposure (L1b) images, independently
+of the catalogue (`src/51_wise_cutouts.py`, `src/52_wise_image_check.py`). For each star 530–1210
+3′ cutouts were resampled to a common grid; fluxes were measured with a PSF-shaped weight and
+divided by the summed flux of comparison stars on the same frames (for J060000, which has no
+comparably bright neighbours, the frame zero points were used instead). Per-visit results are in
+`data/wise_frames/`. "Reference" visits are those outside the event.
+
+| Star | Frames | Peak visit: W1, W2 | Comparison stars, event visits (W1; W2) |
+|---|---|---|---|
+| J060000 | 809 | 2020.15: +3.1 ± 0.8 %, +15.9 ± 2.3 % | 2 faint stars, not constraining |
+| 5415437921806122880 | 696 | 2016.4–2024.4 mean: +9.5 ± 0.4 %, +27.7 ± 1.2 % | 6 stars, −1.1…+0.3 %; −4.5…+3.1 % |
+| 198430753251200128 | 532 | 2018.69: +15.7 ± 2.4 %, +47 ± 10 % | 4 stars, −1.3…+0.3 %; −3.6…+1.4 % |
+| 5610215925634754048 | 663 | 2017.80: +22.7 ± 1.4 %, +56.1 ± 3.4 % | 6 stars, −2.0…+3.8 %; −5.1…+7.0 % |
+| 2056352761339940608 | 806 | 2021.81: +6.5 ± 0.7 %, +16.4 ± 1.9 % | 6 stars, −1.9…+0.3 %; −1.1…+2.8 % |
+| 2082534881979041280 | 1015 | 2018.38: −3.7 ± 1.5 %, +23.8 ± 2.0 % | 6 stars, −1.0…+1.5 %; −5.5…+3.0 % |
+| 2216259719528247808 | 1214 | 2017.52: +5.8 ± 1.7 %, +22.2 ± 4.7 % | 3 stars, −0.5…+0.7 %; −1.9…+0.8 % |
+
+Every catalogue-based brightening is reproduced, and in the difference images (event visits minus
+reference visits) a positive point source sits at the position of the target in W2 for all seven
+stars and in W1 for all except 2082… (where W1 is attenuated) and J060000 (where the W1 excess of
+2–3 % is at the level of a season-dependent systematic). Bright neighbours leave only
+positive–negative pairs caused by proper motion. For 5610… the image-based peak is larger than the
+catalogue one. 2216… has a brighter star ≈ 10″ away and remains the weakest case.
+
+In the animations the left panel is the W2 coadd of one visit, the middle panels are the W1 and W2
+differences from the reference visits (target in the orange circle, comparison stars dashed), and
+the right panel is the light curve measured from the frames. Static summaries are in
+`figures/wise_*_diff.png`.
+
+![1984 WISE](figures/wise_1984.gif)
+![5610 WISE](figures/wise_5610.gif)
+![2056 WISE](figures/wise_2056.gif)
+![2082 WISE](figures/wise_2082.gif)
+![2216 WISE](figures/wise_2216.gif)
+
+The optical dips on ZTF r-band images (`src/53_ztf_gif.py`; best frame per 5–45 day bin, aperture
+photometry on the right):
+
+![2082 ZTF](figures/ztf_2082.gif)
+![1984 ZTF](figures/ztf_1984.gif)
+![2216 ZTF](figures/ztf_2216.gif)
+![2056 ZTF](figures/ztf_2056.gif)
+
+### Literature check and caveats
+
+- Ten works citing Tzanidakis et al. 2025 were found through OpenAlex and Semantic Scholar (13
+  December 2026; ADS and Google Scholar not searched); none reports infrared brightening of these
+  dippers. The paper itself states that visual inspection of the unTimely W1/W2 light curves
+  showed no infrared brightening or dimming at the times of the dips.
+- The phenomenon as such is not new: besides ASASSN-21qj and Gaia20ehk, Forés-Toribio et al.
+  (arXiv:2507.19594) describe ASASSN-24fa, whose mid-infrared excess begins when the optical light
+  fades. Our stars are not in their candidate list.
+- Not all of these stars are old main-sequence stars. 2082534881979041280 (= ZTF18aboksfn =
+  ASASSN-V J201504.29+462719.9) is listed by Tzanidakis et al. as a member of the ≈ 40 Myr cluster
+  RSG-5 and carries a tentative "RCB:" type in VSX (Shields et al. 2019), which its parallax rules
+  out; 198430753251200128 is flagged there as a possible Class II young star. Circumstellar
+  material in young systems is a less exotic source of both dips and warm dust than a collision.
+- The 2082… detection rests on a single visit. `figures/d2216.png` shows the fourth star.
+- All of this was done by an AI system and has not been checked by an astronomer.
 
 ## Addendum: the fading M dwarf Gaia DR4 2241990009599974656
 
@@ -283,8 +348,7 @@ the drop looks shallower than in the PSF light curve above.
 
 - The second object rests on Gaia alone.
 - The DECam calibration uses Gaia DR3 synthetic photometry, whose mean spectra include the event.
-- The NEOWISE result for J060000 uses catalogue photometry only; no image-level check was made.
-- The NEOWISE result for Gaia DR4 5415437921806122880 also uses catalogue fluxes only.
+- The NEOWISE brightenings of sections 3–5 were re-measured on the single-exposure images (section 5, "Image-level check"). For J060000 the W2 excess is confirmed (+15.9 ± 2.3 % at 2020.15); its small W1 excess is not independently established.
 - The 41 main-sequence candidates were inspected by eye; periods and spot activity were not modelled.
 - The ESO spectra are not included here; they can be downloaded from the ESO archive by the
   ADP identifiers above (place them in `data/eso/` to run `src/35_wd_spectrum.py`).
@@ -304,9 +368,12 @@ the drop looks shallower than in the PSF light curve above.
 - `src/` — scripts that fetched the data and made the figures (comments are in Russian).
   `39`–`50` are the all-sky search and its infrared follow-up: they read remote parquet files page by page with
   `datafusion` (about 1 MB per star instead of a 67 MB row group).
+  `51`–`53` are the image-level check (NEOWISE frame cutouts, difference images) and the
+  WISE/ZTF animations.
   `28_ephot_local.py` reads the Gaia DR4 light curve of any source directly from the bulk files
   using the HEALPix path encoded in `source_id`.
-- `figures/` — the plots shown above.
+- `data/wise_frames/` — frame lists and per-visit photometry from the NEOWISE images.
+- `figures/` — the plots and animations shown above.
 
 ## Data sources
 
